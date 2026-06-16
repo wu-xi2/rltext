@@ -1,0 +1,50 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "🚀 启动服务器 (mock模式)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "server_main",
+            "args": ["--db", "faces.json", "--mock"],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "🚀 启动服务器 (真实串口 COM3)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "server_main",
+            "args": ["--db", "faces.json", "--port", "COM3"],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "📸 摄像头采集人脸 (CLI)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "main",
+            "args": ["capture", "--db", "faces.json", "--name", "输入姓名", "--count", "10"],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "📹 实时摄像头识别",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "main",
+            "args": ["live", "--db", "faces.json"],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "🖼️ 识别单张图片",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "main",
+            "args": ["identify", "--db", "faces.json", "--image", "test.jpg"],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}
